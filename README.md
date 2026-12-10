@@ -192,11 +192,20 @@ action = IncidentAction(
 )
 ```
 
-### 3. FastAPI REST Server
-Start the server:
+### 3. FastAPI REST Server & 1-Command Docker Setup
+Run the API & interactive dashboard in one command via Docker Compose:
+```bash
+docker compose up --build
+```
+Or directly with Docker:
+```bash
+docker build -t srebench . && docker run -p 7860:7860 srebench
+```
+Or locally without Docker (from `sre-bench/`):
 ```bash
 uvicorn src.server:app --host 0.0.0.0 --port 7860
 ```
+Open `http://localhost:7860/dashboard.html` for the live topology UI, or `http://localhost:7860/docs` for interactive Swagger endpoints:
 
 | HTTP Method | Route | Description |
 |---|---|---|
@@ -224,7 +233,7 @@ obs, reward, terminated, truncated, info = env.step(action)
 
 ## 🧪 Testing & Verification
 
-Run the full Pytest test suite (all 21 unit & integration tests):
+Run the full Pytest test suite (all 22 unit & integration tests):
 ```bash
 python -m pytest tests/test_srebench.py -v
 ```
